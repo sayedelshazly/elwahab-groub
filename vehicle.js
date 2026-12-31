@@ -55,11 +55,12 @@
     { name: 'Rear detail crop', className: 'frame-rear', position: 'right center' }
   ];
   const params = new URLSearchParams(location.search);
-  const requestedId = params.get('id');
+  const requestedId = (params.get('id') || '').trim();
+  const normalizedId = /^\d$/.test(requestedId) ? '0' + requestedId : requestedId;
   const selectedCatalog = catalogs[params.get('factory')] || null;
   const catalogImages = { helwan: { '11': 'assets/opt/caravan.webp' } };
   const imageFor = (id) => (selectedCatalog ? (catalogImages[params.get('factory')] || {})[id] : null) || `assets/opt/g-${id}.webp`;
-  const vehicle = vehicles.find(item => item.id === requestedId);
+  const vehicle = vehicles.find(item => item.id === normalizedId);
   const validVehicle = vehicle || vehicles[0];
   const catalogVehicle = selectedCatalog?.vehicles.find(item => item.id === validVehicle.id);
   const detailVehicle = {

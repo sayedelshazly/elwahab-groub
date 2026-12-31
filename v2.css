@@ -1407,3 +1407,25 @@ html {
         justify-content: space-between
     }
 }
+
+/* the tabbed spec block replaces the three column spec strip */
+.vehicle-specifications {
+    display: block;
+    padding: 30px 34px 34px
+}
+
+.spec-panels [hidden],
+.spec-panels [hidden].vehicle-spec-grid {
+    display: none !important
+}
+
+.spec-tabs button {
+    flex: 1 1 0;
+    min-width: 0
+}
+
+@media(max-width:640px) {
+    .vehicle-specifications {
+        padding: 24px 18px 26px
+    }
+}

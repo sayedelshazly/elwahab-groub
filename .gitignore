@@ -1,2 +1,5 @@
 .impeccable/
 .DS_Store
+
+# editor local history
+.history/

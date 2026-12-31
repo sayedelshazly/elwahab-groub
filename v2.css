@@ -483,7 +483,7 @@ html {
 
 .helwan-product:after {
     inset: 0;
-    background: linear-gradient(180deg, #08080800 0%, #0808080a 34%, #080808d9 76%, #080808f7 100%)
+    background: linear-gradient(180deg, #08080800 0%, #0808081f 22%, #080808b8 52%, #080808f0 78%, #080808fa 100%)
 }
 
 .helwan-product-caption {
@@ -492,32 +492,34 @@ html {
     bottom: 18px
 }
 
-.helwan-product-caption>span {
+.helwan-product .helwan-product-caption>span {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #ffffffb8;
-    font-weight: 500
+    color: #ffffffd9;
+    font-weight: 500;
+    text-shadow: 0 1px 10px #000000b3
 }
 
-.helwan-product-caption>span:before {
+.helwan-product .helwan-product-caption>span:before {
     content: "";
     width: 16px;
     height: 1px;
     background: var(--yellow)
 }
 
-.helwan-product-caption h3 {
+.helwan-product .helwan-product-caption h3 {
     color: #fff;
-    text-shadow: 0 2px 18px #000000a6
+    text-shadow: 0 2px 18px #000000cc
 }
 
 .helwan-product-featured .helwan-product-caption h3 {
     font-size: 28px
 }
 
-.helwan-product-caption p {
-    color: #dcdcdc
+.helwan-product .helwan-product-caption p {
+    color: #e4e4e4;
+    text-shadow: 0 1px 12px #00000099
 }
 
 .helwan-hero {

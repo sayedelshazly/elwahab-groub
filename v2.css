@@ -169,7 +169,7 @@ html {
 
 .hero-intro {
     color: #e2e2e2;
-    max-width: 54ch
+    max-width: 700px
 }
 
 .hero-proof {
@@ -345,8 +345,8 @@ html {
 }
 
 .company-profile-intro h2 {
-    max-width: 15ch;
-    font-size: clamp(40px, 4.4vw, 60px)
+    max-width: 19ch;
+    font-size: clamp(38px, 4.1vw, 56px)
 }
 
 .profile-preview {

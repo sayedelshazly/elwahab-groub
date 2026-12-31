@@ -11,12 +11,10 @@
     <meta name="description"
         content="Helwan Body Builders by El-Wahab Group designs and engineers armored vehicles, service vehicles, moving stores and caravans.">
     <title>Helwan Body Builders | El-Wahab Group</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Open+Sans:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="preload" href="../assets/fonts/barlow-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/open-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../v2.css">
 </head>
 
 <body class="helwan-page">
@@ -45,7 +43,7 @@
             <div class="helwan-hero-image" role="img" aria-label="Specialist vehicle built for demanding work"></div>
             <div class="helwan-hero-shade"></div>
             <div class="wrap helwan-hero-content">
-                <div class="factory-hero-logo"><img src="../assets/factory-helwan-logo.png" alt="Helwan Body Builders">
+                <div class="factory-hero-logo"><img src="../assets/opt/factory-helwan-logo.webp" alt="Helwan Body Builders">
                 </div>
                 <h1 id="helwan-title">BUILT AROUND<br>THE <em>MISSION.</em></h1>
                 <p class="helwan-hero-copy">VEHICLE ENGINEERING FOR SPECIALIST NEEDS.<br>DESIGNED WITH PURPOSE. BUILT
@@ -82,7 +80,7 @@
                 </div>
                 <div class="helwan-product-grid">
                     <article class="helwan-product helwan-product-featured">
-                        <a class="helwan-product-image-link" href="../vehicle.html?id=05&amp;factory=helwan" aria-label="Explore the armored vehicles"><img src="../assets/vehicle-01.jpg" alt="Specialist armored vehicle"></a>
+                        <a class="helwan-product-image-link" href="../vehicle.html?id=05&amp;factory=helwan" aria-label="Explore the armored vehicles"><img src="../assets/opt/g-05.webp" alt="Specialist armored vehicle"></a>
                         <div class="helwan-product-caption"><span>SPECIALIST APPLICATIONS</span>
                             <h3>ARMORED VEHICLES</h3>
                             <p>Engineered for demanding operating requirements.</p>
@@ -90,7 +88,7 @@
                         </div>
                     </article>
                     <article class="helwan-product">
-                        <a class="helwan-product-image-link" href="../vehicle.html?id=07&amp;factory=helwan" aria-label="Explore service vehicles"><img src="../assets/vehicle-02.jpg" alt="Commercial service vehicle"></a>
+                        <a class="helwan-product-image-link" href="../vehicle.html?id=07&amp;factory=helwan" aria-label="Explore service vehicles"><img src="../assets/opt/g-07.webp" alt="Commercial service vehicle"></a>
                         <div class="helwan-product-caption"><span>WORK-READY SOLUTIONS</span>
                             <h3>SERVICE VEHICLES</h3>
                             <p>Versatile vehicles configured for work on the move.</p>
@@ -98,7 +96,7 @@
                         </div>
                     </article>
                     <article class="helwan-product">
-                        <a class="helwan-product-image-link" href="../vehicle.html?id=10&amp;factory=helwan" aria-label="Explore moving stores"><img src="../assets/vehicle-04.jpg" alt="Custom commercial vehicle body"></a>
+                        <a class="helwan-product-image-link" href="../vehicle.html?id=10&amp;factory=helwan" aria-label="Explore moving stores"><img src="../assets/opt/g-10.webp" alt="Custom commercial vehicle body"></a>
                         <div class="helwan-product-caption"><span>BUILT AROUND YOUR NEEDS</span>
                             <h3>MOVING STORES</h3>
                             <p>Mobile spaces designed to bring service closer.</p>
@@ -106,7 +104,7 @@
                         </div>
                     </article>
                     <article class="helwan-product">
-                        <a class="helwan-product-image-link" href="../vehicle.html?id=11&amp;factory=helwan" aria-label="Explore caravans"><img src="../assets/vehicle-01.jpg" alt="Purpose-built vehicle for specialist use"></a>
+                        <a class="helwan-product-image-link" href="../vehicle.html?id=11&amp;factory=helwan" aria-label="Explore caravans"><img src="../assets/opt/caravan-card.webp" alt="El-Wahab caravan with a gold body and decorative graphics, side view"></a>
                         <div class="helwan-product-caption"><span>MADE FOR THE JOURNEY</span>
                             <h3>CARAVANS</h3>
                             <p>Custom vehicle solutions made for life on the road.</p>
@@ -131,7 +129,7 @@
                 </div>
                 <div class="partner-logo-panel">
                     <div class="partner-logo-scroll" role="region" aria-label="Partner and client logos" tabindex="0">
-                        <img src="../assets/partner-logos.png" alt="Logos of El-Wahab Group partners and clients" width="988" height="258" loading="lazy">
+                        <img src="../assets/opt/partner-logos.webp" alt="Logos of El-Wahab Group partners and clients" width="988" height="258" loading="lazy">
                     </div>
                     <p class="partner-logo-hint">SWIPE TO EXPLORE PARTNER LOGOS</p>
                 </div>
@@ -165,7 +163,7 @@
     <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </a>
-    <script src="../script.js"></script>
+    <script src="../script.js" defer></script>
 </body>
 
 </html>

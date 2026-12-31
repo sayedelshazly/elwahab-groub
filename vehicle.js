@@ -57,6 +57,8 @@
   const params = new URLSearchParams(location.search);
   const requestedId = params.get('id');
   const selectedCatalog = catalogs[params.get('factory')] || null;
+  const catalogImages = { helwan: { '11': 'assets/opt/caravan.webp' } };
+  const imageFor = (id) => (selectedCatalog ? (catalogImages[params.get('factory')] || {})[id] : null) || `assets/opt/g-${id}.webp`;
   const vehicle = vehicles.find(item => item.id === requestedId);
   const validVehicle = vehicle || vehicles[0];
   const catalogVehicle = selectedCatalog?.vehicles.find(item => item.id === validVehicle.id);
@@ -69,7 +71,7 @@
       companyDescription: selectedCatalog.companyDescription
     } : {})
   };
-  const image = `assets/vehicle-${detailVehicle.id}.jpg`;
+  const image = imageFor(detailVehicle.id);
   const mainImage = document.getElementById('vehicle-main-image');
   const thumbHolder = document.getElementById('vehicle-thumbnails');
   const imageIndex = document.getElementById('vehicle-image-index');
@@ -177,7 +179,7 @@
     link.href = `vehicle.html?id=${item.id}${selectedCatalog ? `&factory=${params.get('factory')}` : ''}`;
     link.setAttribute('aria-label', `Explore ${item.title}`);
     const thumb = document.createElement('img');
-    thumb.src = `assets/vehicle-${item.id}.jpg`;
+    thumb.src = imageFor(item.id);
     thumb.alt = '';
     thumb.loading = 'lazy';
     const label = document.createElement('span');

@@ -169,7 +169,7 @@ button {
 .hero-image {
     position: absolute;
     inset: 0 0 0 20%;
-    background: url("assets/hero-coach.jpg") center 52%/cover no-repeat;
+    background: url("assets/opt/hero-coach-1600.webp") center 52%/cover no-repeat;
     filter: contrast(1.04);
     animation: hero-enter 1s ease-out both
 }
@@ -1386,7 +1386,7 @@ h2 em {
 .helwan-hero-image {
     position: absolute;
     inset: 0 0 0 28%;
-    background: url("assets/helwan-hero-feature.jpg") center 52%/cover no-repeat;
+    background: url("assets/opt/helwan-hero.webp") center 52%/cover no-repeat;
     filter: contrast(1.05) saturate(.78)
 }
 
@@ -1906,12 +1906,12 @@ h2 em {
 }
 
 .interbus-page .helwan-hero-image {
-    background-image: url("assets/interbus-hero-feature.jpg");
+    background-image: url("assets/opt/interbus-hero.webp");
     background-position: center 50%
 }
 
 .cmc-page .helwan-hero-image {
-    background-image: url("assets/cmc-hero-feature.jpg");
+    background-image: url("assets/opt/cmc-hero.webp");
     background-position: center 50%
 }
 
@@ -2796,7 +2796,7 @@ h2 em {
 }
 
 .hero-image:after {
-    background: url("assets/hero-coach-feature.jpg") 64% 54%/cover no-repeat
+    background: url("assets/opt/hero-coach-1600.webp") 64% 54%/cover no-repeat
 }
 
 .hero-shade {
@@ -3670,7 +3670,7 @@ h2 em {
 .blog-hero-image {
     position: absolute;
     inset: 0;
-    background: url("assets/hero-coach-feature.jpg") center 54%/cover no-repeat;
+    background: url("assets/opt/hero-coach-1600.webp") center 54%/cover no-repeat;
     filter: contrast(1.04) saturate(.78);
     animation: hero-enter 1s ease-out both
 }

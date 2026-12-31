@@ -307,3 +307,122 @@
     }
   }
 })();
+
+/* --------------------------------------------------------------------------
+   Group figures, build process, quote form
+   -------------------------------------------------------------------------- */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* figures count up once, when they come into view */
+  const figures = [...document.querySelectorAll('.number-value[data-count]')];
+  if (figures.length && 'IntersectionObserver' in window) {
+    const format = (el, value) => {
+      const pad = Number(el.dataset.pad || 0);
+      const digits = pad ? String(value).padStart(pad, '0') : String(value);
+      return digits + (el.dataset.suffix || '');
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        observer.unobserve(el);
+        const target = Number(el.dataset.count);
+        if (reduce.matches) { el.textContent = format(el, target); return; }
+        const start = performance.now();
+        const run = (now) => {
+          const progress = Math.min(1, (now - start) / 1100);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = format(el, Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(run);
+        };
+        requestAnimationFrame(run);
+      });
+    }, { threshold: .5 });
+    figures.forEach((el) => observer.observe(el));
+  }
+
+  /* horizontal build process driven by vertical scroll */
+  const processSection = document.getElementById('process');
+  const processTrack = document.getElementById('process-track');
+  const processMeter = document.getElementById('process-meter');
+  if (processSection && processTrack) {
+    const narrow = window.matchMedia('(max-width: 900px)');
+    let frame = null;
+    const update = () => {
+      frame = null;
+      if (narrow.matches || reduce.matches) {
+        processTrack.style.transform = '';
+        if (processMeter) processMeter.style.width = '0';
+        return;
+      }
+      const total = processSection.offsetHeight - window.innerHeight;
+      const travelled = -processSection.getBoundingClientRect().top;
+      const progress = total > 0 ? Math.min(1, Math.max(0, travelled / total)) : 0;
+      const distance = Math.max(0, processTrack.scrollWidth - processTrack.parentElement.clientWidth);
+      processTrack.style.transform = `translate3d(${-progress * distance}px, 0, 0)`;
+      if (processMeter) processMeter.style.width = `${progress * 100}%`;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    narrow.addEventListener('change', update);
+    reduce.addEventListener('change', update);
+    update();
+  }
+
+  /* two step quote, hands off to WhatsApp */
+  const form = document.getElementById('quote-form');
+  if (form) {
+    const steps = [...form.querySelectorAll('.quote-step')];
+    const next = form.querySelector('[data-quote-next]');
+    const back = form.querySelector('[data-quote-back]');
+    const errorOne = form.querySelector('[data-quote-error]');
+    const errorTwo = form.querySelector('[data-quote-error-2]');
+    const show = (index) => steps.forEach((step, i) => { step.hidden = i !== index; });
+
+    next?.addEventListener('click', () => {
+      if (!form.querySelector('input[name="vehicle"]:checked')) {
+        if (errorOne) errorOne.hidden = false;
+        return;
+      }
+      if (errorOne) errorOne.hidden = true;
+      show(1);
+      form.querySelector('input[name="name"]')?.focus();
+    });
+
+    back?.addEventListener('click', () => show(0));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const contact = String(data.get('contact') || '').trim();
+      if (!name || !contact) {
+        if (errorTwo) errorTwo.hidden = false;
+        return;
+      }
+      if (errorTwo) errorTwo.hidden = true;
+      const lines = [
+        'Hello El-Wahab Group, I would like a quote.',
+        `Vehicle: ${data.get('vehicle') || ''}`,
+        data.get('company') ? `Company: ${data.get('company')}` : '',
+        `Name: ${name}`,
+        `Contact: ${contact}`,
+        data.get('details') ? `Details: ${data.get('details')}` : ''
+      ].filter(Boolean);
+      const url = `https://wa.me/201006700120?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    const preselect = new URLSearchParams(location.search).get('vehicle');
+    if (preselect) {
+      const needle = preselect.toLowerCase();
+      const match = [...form.querySelectorAll('input[name="vehicle"]')].find((input) => {
+        const value = input.value.toLowerCase();
+        return value.includes(needle) || needle.includes(value);
+      });
+      if (match) match.checked = true;
+    }
+  }
+})();

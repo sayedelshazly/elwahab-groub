@@ -106,27 +106,64 @@
   specRequest.href = `https://wa.me/201006700120?text=${encodeURIComponent(specMessage)}`;
   specRequest.target = '_blank';
   specRequest.rel = 'noopener';
-  const specifications = [
-    ['ENGINE CAPACITY', 'Engine displacement in cc'],
-    ['HORSEPOWER', 'Engine output in hp'],
-    ['MODEL YEAR', 'Year of manufacture'],
-    ['TOP SPEED', 'Maximum speed']
-  ];
-  const specGrid = document.getElementById('vehicle-spec-grid');
-  specifications.forEach(([label, detail]) => {
-    const row = document.createElement('div');
-    row.className = 'vehicle-spec-row';
-    const term = document.createElement('dt');
-    term.textContent = label;
-    const value = document.createElement('dd');
-    const unavailable = document.createElement('strong');
-    unavailable.textContent = 'Available on request';
-    const note = document.createElement('span');
-    note.textContent = detail;
-    value.append(unavailable, note);
-    row.append(term, value);
-    specGrid.append(row);
+  const specificationGroups = {
+    dimensions: [
+      ['OVERALL LENGTH', 'Bumper to bumper, in mm'],
+      ['OVERALL WIDTH', 'Body width, in mm'],
+      ['OVERALL HEIGHT', 'Ground to roof, in mm'],
+      ['WHEELBASE', 'Axle centre to axle centre, in mm']
+    ],
+    capacity: [
+      ['SEATS', 'Seating capacity as built'],
+      ['PAYLOAD', 'Permitted load, in kg'],
+      ['FUEL TANK', 'Tank volume, in litres'],
+      ['BODY CONFIGURATION', detailVehicle.title]
+    ],
+    powertrain: [
+      ['ENGINE CAPACITY', 'Engine displacement in cc'],
+      ['HORSEPOWER', 'Engine output in hp'],
+      ['TOP SPEED', 'Maximum speed'],
+      ['MODEL YEAR', 'Year of manufacture']
+    ]
+  };
+  Object.entries(specificationGroups).forEach(([key, rows]) => {
+    const grid = document.getElementById(`spec-${key}`);
+    if (!grid) return;
+    rows.forEach(([label, detail]) => {
+      const row = document.createElement('div');
+      row.className = 'vehicle-spec-row';
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const value = document.createElement('dd');
+      const unavailable = document.createElement('strong');
+      unavailable.textContent = 'Available on request';
+      const note = document.createElement('span');
+      note.textContent = detail;
+      value.append(unavailable, note);
+      row.append(term, value);
+      grid.append(row);
+    });
   });
+
+  const specTabs = [...document.querySelectorAll('[data-spec-tab]')];
+  specTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      specTabs.forEach((other) => {
+        const active = other === tab;
+        other.setAttribute('aria-selected', String(active));
+        const panel = document.getElementById(`spec-${other.dataset.specTab}`);
+        if (panel) panel.hidden = !active;
+      });
+    });
+  });
+
+  const specDownload = document.getElementById('vehicle-spec-download');
+  if (specDownload) {
+    specDownload.href = `assets/specs/vehicle-${detailVehicle.id}.pdf`;
+    specDownload.setAttribute('download', `El-Wahab-${detailVehicle.title.replace(/[^a-z0-9]+/gi, '-')}.pdf`);
+  }
+  const quoteLink = document.getElementById('vehicle-quote-link');
+  if (quoteLink) quoteLink.href = `index.html?vehicle=${encodeURIComponent(detailVehicle.title)}#quote`;
 
   validVehicle.facts.forEach(([label, value]) => {
     const item = document.createElement('div');

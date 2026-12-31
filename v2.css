@@ -711,8 +711,12 @@ html {
     }
 
     .hero-image:after {
-        background-image: url("assets/opt/hero-coach-900.webp");
-        background-position: 62% 50%
+        background-image: url("assets/opt/hero-coach-1600.webp");
+        background-position: 62% 40%
+    }
+
+    .hero-shade {
+        background: linear-gradient(180deg, #080808b3 0%, #08080826 26%, #080808b8 62%, #080808 100%), linear-gradient(90deg, #080808e6 0%, #08080866 55%, transparent 85%)
     }
 
     .hero h1 {
@@ -844,21 +848,17 @@ html {
    -------------------------------------------------------------------------- */
 .hero-video {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 20%;
-    width: auto;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 52%;
+    object-position: 50% 52%;
     z-index: 0
 }
 
-@media(max-width:1050px) {
+@media(max-width:780px) {
     .hero-video {
-        left: 0;
-        opacity: .82
+        display: none
     }
 }
 

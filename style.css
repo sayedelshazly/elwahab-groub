@@ -261,7 +261,7 @@ h2 em {
 
 .button-yellow {
     background: var(--yellow);
-    color: #111
+    color: #fff
 }
 
 .button-yellow:hover {

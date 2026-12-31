@@ -7,6 +7,21 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Hero motion layer: the still photo carries small screens, so phones
+     never download the loop. */
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo) {
+    const smallScreen = window.matchMedia('(max-width: 780px)').matches;
+    if (!smallScreen && !reduceMotion) {
+      const played = heroVideo.play();
+      if (played && typeof played.catch === 'function') played.catch(() => {});
+    } else {
+      heroVideo.removeAttribute('src');
+      heroVideo.querySelectorAll('source').forEach((source) => source.remove());
+      heroVideo.load();
+    }
+  }
+
   /* ---------------------------------------------------------------------
      Preloader — a short brand beat, never a wait
      --------------------------------------------------------------------- */

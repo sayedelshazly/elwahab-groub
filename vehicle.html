@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#bb0f1e">
   <meta name="description" content="Explore an El-Wahab Group vehicle, its details, and the company behind its build.">
   <title>Vehicle details | El-Wahab Group</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/open-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="v2.css">
 </head>
 <body class="vehicle-detail-page">
   <header class="site-header vehicle-detail-header" id="top">
@@ -55,6 +55,6 @@
     <div class="wrap footer-top"><a class="brand" href="index.html"><img class="brand-logo" src="assets/el-wahab-logo.svg" alt="El-Wahab Group"></a><a class="back-top" href="#top">BACK TO TOP ↑</a></div>
     <div class="wrap footer-bottom"><span>© <span id="year"></span> EL-WAHAB GROUP. ALL RIGHTS RESERVED.</span><span>ENGINEERED FOR THE JOURNEY AHEAD.</span></div>
   </footer>
-  <script src="vehicle.js"></script>
+  <script src="vehicle.js" defer></script>
 </body>
 </html>

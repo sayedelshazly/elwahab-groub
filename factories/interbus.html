@@ -11,12 +11,10 @@
   <meta name="description"
     content="International Company for Buses by El-Wahab Group: bus manufacturing focused on luxury, style and performance.">
   <title>International Company for Buses | El-Wahab Group</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Open+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/barlow-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/open-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../v2.css">
 </head>
 
 <body class="helwan-page interbus-page">
@@ -43,7 +41,7 @@
       <div class="helwan-hero-image" role="img" aria-label="El-Wahab Group passenger coach"></div>
       <div class="helwan-hero-shade"></div>
       <div class="wrap helwan-hero-content">
-        <div class="factory-hero-logo"><img src="../assets/factory-interbus-logo.png"
+        <div class="factory-hero-logo"><img src="../assets/opt/factory-interbus-logo.webp"
             alt="International Bus Service logo"></div>
         <h1 id="interbus-title">A NEW WAY<br>TO <em>MOVE.</em></h1>
         <p class="helwan-hero-copy">INTERNATIONAL COMPANY FOR BUSES<br>DISCOVER THE EL-WAHAB GROUP DIFFERENCE.</p><a
@@ -77,7 +75,7 @@
           <p>Explore a selection of passenger vehicles from the El-Wahab Group showcase.</p>
         </div>
         <div class="helwan-product-grid">
-          <article class="helwan-product helwan-product-featured"><a class="helwan-product-image-link" href="../vehicle.html?id=02&amp;factory=interbus" aria-label="Explore the passenger coaches"><img src="../assets/vehicle-02.jpg"
+          <article class="helwan-product helwan-product-featured"><a class="helwan-product-image-link" href="../vehicle.html?id=02&amp;factory=interbus" aria-label="Explore the passenger coaches"><img src="../assets/opt/g-02.webp"
               alt="Passenger coach"></a>
             <div class="helwan-product-caption"><span>PASSENGER MOBILITY</span>
               <h3>COACHES</h3>
@@ -85,21 +83,21 @@
               <a class="helwan-product-action" href="../vehicle.html?id=02&amp;factory=interbus">EXPLORE VEHICLE <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=01&amp;factory=interbus" aria-label="Explore the passenger minibuses"><img src="../assets/vehicle-01.jpg" alt="Passenger minibus"></a>
+          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=01&amp;factory=interbus" aria-label="Explore the passenger minibuses"><img src="../assets/opt/g-01.webp" alt="Passenger minibus"></a>
             <div class="helwan-product-caption"><span>EVERYDAY TRANSPORT</span>
               <h3>MINIBUSES</h3>
               <p>Compact passenger transport solutions.</p>
               <a class="helwan-product-action" href="../vehicle.html?id=01&amp;factory=interbus">EXPLORE VEHICLE <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=04&amp;factory=interbus" aria-label="Explore the bus design"><img src="../assets/vehicle-04.jpg" alt="Front view of a passenger coach"></a>
+          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=04&amp;factory=interbus" aria-label="Explore the bus design"><img src="../assets/opt/g-04.webp" alt="Front view of a passenger coach"></a>
             <div class="helwan-product-caption"><span>DESIGNED FOR THE ROAD</span>
               <h3>BUS DESIGN</h3>
               <p>Form and function come together in every journey.</p>
               <a class="helwan-product-action" href="../vehicle.html?id=04&amp;factory=interbus">EXPLORE VEHICLE <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=09&amp;factory=interbus" aria-label="Explore the passenger buses"><img src="../assets/vehicle-01.jpg" alt="Rear view of a passenger bus"></a>
+          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=09&amp;factory=interbus" aria-label="Explore the passenger buses"><img src="../assets/opt/g-09.webp" alt="Rear view of a passenger bus"></a>
             <div class="helwan-product-caption"><span>MADE TO MOVE PEOPLE</span>
               <h3>PASSENGER BUSES</h3>
               <p>Vehicles created to keep people moving.</p>
@@ -124,7 +122,7 @@
         </div>
         <div class="partner-logo-panel">
           <div class="partner-logo-scroll" role="region" aria-label="Partner and client logos" tabindex="0">
-            <img src="../assets/partner-logos.png" alt="Logos of El-Wahab Group partners and clients" width="988" height="258" loading="lazy">
+            <img src="../assets/opt/partner-logos.webp" alt="Logos of El-Wahab Group partners and clients" width="988" height="258" loading="lazy">
           </div>
           <p class="partner-logo-hint">SWIPE TO EXPLORE PARTNER LOGOS</p>
         </div>
@@ -158,7 +156,7 @@
   <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </a>
-  <script src="../script.js"></script>
+  <script src="../script.js" defer></script>
 </body>
 
 </html>

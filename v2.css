@@ -1,0 +1,822 @@
+/* ==========================================================================
+   EL-WAHAB GROUP — v2 layer
+   Loaded after style.css. Everything here refines or overrides the base
+   design system: self-hosted fonts, sticky header, motion, gallery filters,
+   profile preview and the mobile navigation.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Fonts — self-hosted (no Google Fonts request, no render-blocking CSS)
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/barlow-condensed-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/barlow-condensed-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("assets/fonts/open-sans-var.woff2") format("woff2");
+    font-weight: 300 800;
+    font-style: normal;
+    font-display: swap
+}
+
+:root {
+    --ease: cubic-bezier(.22, .68, .18, 1);
+    --header-h: 88px;
+    --header-h-stuck: 68px;
+    --radius: 10px
+}
+
+html {
+    scroll-padding-top: 96px
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
+
+::selection {
+    background: var(--yellow);
+    color: #fff
+}
+
+:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px
+}
+
+/* --------------------------------------------------------------------------
+   2. Sticky header + scroll progress
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 41;
+    pointer-events: none;
+    background: #ffffff0f
+}
+
+.scroll-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--yellow);
+    box-shadow: 0 0 14px #bb0f1e99
+}
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: var(--header-h);
+    gap: 32px;
+    background: linear-gradient(180deg, #080808d9 0%, #08080866 68%, #08080800 100%);
+    border-bottom: 1px solid transparent;
+    transition: height .32s var(--ease), background .32s var(--ease),
+        border-color .32s var(--ease), box-shadow .32s var(--ease), backdrop-filter .32s var(--ease)
+}
+
+.site-header.is-stuck {
+    height: var(--header-h-stuck);
+    background: #0a0a0af5;
+    backdrop-filter: blur(16px) saturate(1.15);
+    border-bottom-color: #ffffff14;
+    box-shadow: 0 14px 34px #00000059
+}
+
+.site-header .brand-logo {
+    height: 42px;
+    width: auto;
+    transition: height .32s var(--ease)
+}
+
+.site-header.is-stuck .brand-logo {
+    height: 34px
+}
+
+.main-nav a,
+.header-contact {
+    font-weight: 500
+}
+
+.main-nav a:after {
+    height: 1px;
+    bottom: -9px
+}
+
+.header-contact {
+    border-left-color: #ffffff2e;
+    transition: color .2s ease
+}
+
+.header-contact:hover {
+    color: #fff
+}
+
+.nav-cta {
+    display: none
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+    min-height: min(920px, 100svh);
+    height: auto;
+    padding: 158px 0 132px;
+    background: #0b0b0b
+}
+
+.hero-image:after {
+    background-image: url("assets/opt/hero-coach-1600.webp");
+    background-position: 64% 52%;
+    animation: hero-drift 32s ease-in-out infinite alternate
+}
+
+.hero-shade {
+    background: linear-gradient(90deg, #080808 0%, #080808 26%, #080808e0 40%, #08080870 60%, #08080814 84%),
+        linear-gradient(0deg, #080808c4 0%, #08080800 34%),
+        linear-gradient(180deg, #080808a6 0%, #08080800 18%)
+}
+
+.hero h1 {
+    font-size: clamp(58px, 7.4vw, 112px);
+    max-width: 12ch
+}
+
+.hero-intro {
+    color: #e2e2e2;
+    max-width: 54ch
+}
+
+.hero-proof {
+    color: #dcdcdc
+}
+
+.hero-facts {
+    position: absolute;
+    z-index: 3;
+    right: var(--gutter);
+    bottom: 42px;
+    display: flex;
+    gap: clamp(18px, 3vw, 48px);
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.hero-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 15px;
+    border-left: 1px solid #ffffff26
+}
+
+.hero-facts b {
+    font: 400 clamp(22px, 2.2vw, 30px)/1 "Barlow Condensed", sans-serif;
+    letter-spacing: .04em;
+    color: #fff
+}
+
+.hero-facts span {
+    font: 400 9px/1.4 "Barlow Condensed", sans-serif;
+    letter-spacing: .18em;
+    color: #adadad;
+    white-space: nowrap
+}
+
+@keyframes hero-drift {
+    from {
+        transform: scale(1)
+    }
+
+    to {
+        transform: scale(1.045)
+    }
+}
+
+.js .hero h1,
+.js .hero-intro,
+.js .hero-actions,
+.js .hero-facts,
+.js .scroll-cue {
+    animation: hero-rise 1s var(--ease) both
+}
+
+.js .hero h1 {
+    animation-delay: .12s
+}
+
+.js .hero-intro {
+    animation-delay: .26s
+}
+
+.js .hero-actions {
+    animation-delay: .38s
+}
+
+.js .hero-facts {
+    animation-delay: .5s
+}
+
+.js .scroll-cue {
+    animation-delay: .62s
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Scroll reveal
+   -------------------------------------------------------------------------- */
+.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms)
+}
+
+.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .js [data-reveal],
+    .js .hero h1,
+    .js .hero-intro,
+    .js .hero-actions,
+    .js .hero-facts,
+    .js .scroll-cue {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important
+    }
+
+    .hero-image:after {
+        animation: none !important
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. Sections — rhythm and contrast
+   -------------------------------------------------------------------------- */
+.section-heading h2,
+.gallery-head h2 {
+    letter-spacing: .02em
+}
+
+.section-heading h2 span,
+.heritage-statement h2 span,
+.helwan-partners h2 span {
+    color: #8a8a8a
+}
+
+.section-lead {
+    color: #5f5f5f
+}
+
+.companies {
+    padding: 92px 0 100px
+}
+
+.company {
+    display: flex;
+    flex-direction: column;
+    gap: 0
+}
+
+.company p {
+    flex: 1
+}
+
+.company-action {
+    margin-top: 18px
+}
+
+.company-topline {
+    margin-bottom: 4px
+}
+
+/* --------------------------------------------------------------------------
+   6. Company profile — page preview instead of an empty column
+   -------------------------------------------------------------------------- */
+.company-profile {
+    scroll-margin-top: 96px
+}
+
+.company-profile-intro {
+    top: 104px
+}
+
+.company-profile-intro h2 {
+    max-width: 15ch;
+    font-size: clamp(40px, 4.4vw, 60px)
+}
+
+.profile-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0
+}
+
+.profile-preview-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid #ffffff1f;
+    border-radius: 8px;
+    background: #111;
+    box-shadow: 0 34px 70px #000000a6;
+    transform: rotate(-1.1deg);
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease)
+}
+
+.profile-preview-card:hover,
+.profile-preview-card:focus-visible {
+    transform: rotate(0) translateY(-4px);
+    box-shadow: 0 40px 80px #000000b3
+}
+
+.profile-preview-cover,
+.profile-preview-page {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+.profile-preview-page {
+    border-top: 1px solid #ffffff14
+}
+
+.profile-preview-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    color: #9a9a9a;
+    font: 400 10px "Barlow Condensed", sans-serif;
+    letter-spacing: .16em
+}
+
+/* --------------------------------------------------------------------------
+   7. Gallery — filters, drag, cards
+   -------------------------------------------------------------------------- */
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px
+}
+
+.gallery-filters button {
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px solid #ffffff26;
+    border-radius: 999px;
+    color: #bdbdbd;
+    font: 500 11px "Barlow Condensed", sans-serif;
+    letter-spacing: .14em;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease
+}
+
+.gallery-filters button:hover {
+    color: #fff;
+    border-color: #ffffff66
+}
+
+.gallery-filters button.is-active {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #fff
+}
+
+.gallery-track {
+    cursor: grab;
+    scroll-behavior: auto
+}
+
+.gallery-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none
+}
+
+.gallery-track.is-dragging .gallery-card img {
+    transform: none !important
+}
+
+.gallery-card img {
+    height: auto;
+    aspect-ratio: 900 / 620;
+    object-fit: cover
+}
+
+.gallery-card figcaption {
+    font-size: 12.5px;
+    letter-spacing: .1em;
+    min-height: 52px
+}
+
+.gallery-card[hidden] {
+    display: none
+}
+
+.gallery-count b {
+    font-weight: 500
+}
+
+.gallery-progress span {
+    transition: width .25s var(--ease)
+}
+
+/* --------------------------------------------------------------------------
+   8. Factory pages — readable captions, balanced grid
+   -------------------------------------------------------------------------- */
+.helwan-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 400px;
+    gap: 14px
+}
+
+.helwan-product-featured {
+    grid-row: auto;
+    grid-column: auto
+}
+
+.helwan-product:after {
+    inset: 0;
+    background: linear-gradient(180deg, #08080800 0%, #0808080a 34%, #080808d9 76%, #080808f7 100%)
+}
+
+.helwan-product-caption {
+    left: 20px;
+    right: 16px;
+    bottom: 18px
+}
+
+.helwan-product-caption>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffffb8;
+    font-weight: 500
+}
+
+.helwan-product-caption>span:before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--yellow)
+}
+
+.helwan-product-caption h3 {
+    color: #fff;
+    text-shadow: 0 2px 18px #000000a6
+}
+
+.helwan-product-featured .helwan-product-caption h3 {
+    font-size: 28px
+}
+
+.helwan-product-caption p {
+    color: #dcdcdc
+}
+
+.helwan-hero {
+    height: min(760px, 92svh);
+    min-height: 600px
+}
+
+.helwan-hero-image {
+    background-image: url("assets/opt/helwan-hero.webp")
+}
+
+.interbus-page .helwan-hero-image {
+    background-image: url("assets/opt/interbus-hero.webp")
+}
+
+.cmc-page .helwan-hero-image {
+    background-image: url("assets/opt/cmc-hero.webp")
+}
+
+.helwan-intro h2 span,
+.helwan-partners h2 span {
+    color: #8a8a8a
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer + floating actions
+   -------------------------------------------------------------------------- */
+.site-footer {
+    border-top: 1px solid #ffffff12
+}
+
+.whatsapp-float {
+    transition: transform .25s var(--ease), background .25s ease
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-3px)
+}
+
+/* --------------------------------------------------------------------------
+   10. Mobile navigation and small screens
+   -------------------------------------------------------------------------- */
+@media(max-width:900px) {
+    :root {
+        --header-h: 72px;
+        --header-h-stuck: 64px
+    }
+
+    .site-header {
+        gap: 10px
+    }
+
+    .menu-toggle {
+        position: relative;
+        z-index: 43;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        padding: 12px 4px;
+        background: none;
+        border: 0;
+        color: #fff;
+        font: 500 11px "Barlow Condensed", sans-serif;
+        letter-spacing: .16em;
+        cursor: pointer
+    }
+
+    .menu-toggle-mark {
+        display: grid;
+        gap: 4px;
+        width: 22px
+    }
+
+    .menu-toggle-mark i {
+        display: block;
+        height: 2px;
+        background: currentColor;
+        transition: transform .3s var(--ease), opacity .2s ease
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-mark i:nth-child(1) {
+        transform: translateY(6px) rotate(45deg)
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-mark i:nth-child(2) {
+        opacity: 0
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-mark i:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg)
+    }
+
+    .main-nav {
+        position: fixed;
+        inset: 0;
+        z-index: 42;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0;
+        margin: 0;
+        padding: 96px var(--gutter) 40px;
+        overflow-y: auto;
+        background: #080808f7;
+        backdrop-filter: blur(20px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity .32s var(--ease), transform .32s var(--ease), visibility .32s
+    }
+
+    .main-nav.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none
+    }
+
+    .main-nav a {
+        width: 100%;
+        padding: 14px 0;
+        border-bottom: 1px solid #ffffff12;
+        font-size: clamp(24px, 7.4vw, 32px);
+        letter-spacing: .02em;
+        font-weight: 400
+    }
+
+    .main-nav a:after {
+        display: none
+    }
+
+    .main-nav a.active {
+        color: #fff
+    }
+
+    .main-nav a.active:before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 2px;
+        margin-right: 12px;
+        vertical-align: middle;
+        background: var(--yellow)
+    }
+
+    .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 26px;
+        padding: 14px 20px;
+        background: var(--yellow);
+        color: #fff;
+        border: 0;
+        font: 500 13px "Barlow Condensed", sans-serif;
+        letter-spacing: .12em
+    }
+
+    .header-contact {
+        display: none
+    }
+
+    body.nav-open {
+        overflow: hidden
+    }
+}
+
+@media(max-width:780px) {
+    .hero {
+        padding: 128px 0 108px;
+        min-height: 88svh
+    }
+
+    .hero-image:after {
+        background-image: url("assets/opt/hero-coach-900.webp");
+        background-position: 62% 50%
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 12.4vw, 76px);
+        max-width: 100%
+    }
+
+    .hero-intro {
+        font-size: 11px;
+        letter-spacing: .13em
+    }
+
+    .hero-facts {
+        display: none
+    }
+
+    .hero-actions {
+        gap: 16px
+    }
+
+    .scroll-cue {
+        bottom: 26px;
+        font-size: 9px
+    }
+
+    .companies {
+        padding: 68px 0 76px
+    }
+
+    .company-profile {
+        padding: 72px 0
+    }
+
+    .company-profile-intro h2 {
+        max-width: 13ch
+    }
+
+    .profile-preview-card {
+        transform: none
+    }
+
+    .gallery {
+        padding: 76px 0 60px
+    }
+
+    .gallery-head {
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 22px
+    }
+
+    .gallery-filters {
+        margin-bottom: 18px;
+        gap: 6px
+    }
+
+    .gallery-filters button {
+        padding: 9px 13px;
+        font-size: 10px
+    }
+
+    .gallery-track {
+        grid-auto-columns: 78%;
+        gap: 12px
+    }
+
+    .gallery-card figcaption {
+        font-size: 11.5px;
+        min-height: 48px;
+        padding: 13px 15px
+    }
+
+    .helwan-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, 280px)
+    }
+
+    .helwan-product-caption h3,
+    .helwan-product-featured .helwan-product-caption h3 {
+        font-size: 22px
+    }
+
+    .helwan-product-caption p {
+        font-size: 11.5px
+    }
+}
+
+@media(max-width:560px) {
+    .helwan-product-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(4, 260px)
+    }
+
+    .profile-preview-meta {
+        font-size: 9px;
+        letter-spacing: .12em
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 13vw, 62px)
+    }
+}
+
+@media(max-width:420px) {
+    .gallery-track {
+        grid-auto-columns: 84%
+    }
+
+    .gallery-controls button {
+        width: 42px;
+        height: 42px
+    }
+
+    .gallery-count {
+        margin-right: 4px
+    }
+}
+
+/* --------------------------------------------------------------------------
+   11. Preloader timing — short brand beat
+   -------------------------------------------------------------------------- */
+.has-preloader .page-preloader {
+    animation-delay: .9s
+}
+

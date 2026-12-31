@@ -11,12 +11,10 @@
   <meta name="description"
     content="Commercial Motors Company (CMC), part of El-Wahab Group, specializes in automotive manufacturing and GM truck bed production in Egypt.">
   <title>Commercial Motors Company | El-Wahab Group</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Open+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/barlow-condensed-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/open-sans-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../v2.css">
 </head>
 
 <body class="helwan-page cmc-page">
@@ -43,7 +41,7 @@
       <div class="helwan-hero-image" role="img" aria-label="Commercial vehicle with a purpose-built body"></div>
       <div class="helwan-hero-shade"></div>
       <div class="wrap helwan-hero-content">
-        <div class="factory-hero-logo"><img src="../assets/factory-cmc-logo.png" alt="Commercial Motors Company logo">
+        <div class="factory-hero-logo"><img src="../assets/opt/factory-cmc-logo.webp" alt="Commercial Motors Company logo">
         </div>
         <h1 id="cmc-title">MADE FOR<br><em>THE WORK.</em></h1>
         <p class="helwan-hero-copy">COMMERCIAL MOTORS COMPANY<br>AUTOMOTIVE MANUFACTURING. BUILT ON EXPERIENCE.</p><a
@@ -78,7 +76,7 @@
           <p>Quality, safety and manufacturing come together in CMC's automotive work.</p>
         </div>
         <div class="helwan-product-grid">
-          <article class="helwan-product helwan-product-featured"><a class="helwan-product-image-link" href="../vehicle.html?id=08&amp;factory=cmc" aria-label="Explore GM truck beds"><img src="../assets/vehicle-01.jpg"
+          <article class="helwan-product helwan-product-featured"><a class="helwan-product-image-link" href="../vehicle.html?id=08&amp;factory=cmc" aria-label="Explore GM truck beds"><img src="../assets/opt/g-08.webp"
               alt="Commercial truck body"></a>
             <div class="helwan-product-caption"><span>CMC MANUFACTURING</span>
               <h3>GM TRUCK BEDS</h3>
@@ -86,21 +84,21 @@
               <a class="helwan-product-action" href="../vehicle.html?id=08&amp;factory=cmc">EXPLORE VEHICLE <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=12&amp;factory=cmc" aria-label="Explore commercial bodies"><img src="../assets/vehicle-02.jpg" alt="Box-body commercial truck"></a>
+          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=12&amp;factory=cmc" aria-label="Explore commercial bodies"><img src="../assets/opt/g-12.webp" alt="Box-body commercial truck"></a>
             <div class="helwan-product-caption"><span>BUILT FOR BUSINESS</span>
               <h3>COMMERCIAL BODIES</h3>
               <p>Purpose-built bodies for commercial vehicles.</p>
               <a class="helwan-product-action" href="../vehicle.html?id=12&amp;factory=cmc">EXPLORE VEHICLE <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=03&amp;factory=cmc" aria-label="Explore vehicle manufacturing"><img src="../assets/vehicle-04.jpg" alt="Specialist commercial truck body"></a>
+          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=03&amp;factory=cmc" aria-label="Explore vehicle manufacturing"><img src="../assets/opt/g-03.webp" alt="Specialist commercial truck body"></a>
             <div class="helwan-product-caption"><span>QUALITY IN PRODUCTION</span>
               <h3>VEHICLE MANUFACTURING</h3>
               <p>Attention to quality through every production stage.</p>
               <a class="helwan-product-action" href="../vehicle.html?id=03&amp;factory=cmc">EXPLORE VEHICLE <span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=10&amp;factory=cmc" aria-label="Explore commercial solutions"><img src="../assets/vehicle-01.jpg" alt="Custom commercial vehicle"></a>
+          <article class="helwan-product"><a class="helwan-product-image-link" href="../vehicle.html?id=10&amp;factory=cmc" aria-label="Explore commercial solutions"><img src="../assets/opt/g-10.webp" alt="Custom commercial vehicle"></a>
             <div class="helwan-product-caption"><span>MADE FOR THE APPLICATION</span>
               <h3>COMMERCIAL SOLUTIONS</h3>
               <p>Manufacturing shaped around real vehicle requirements.</p>
@@ -145,7 +143,7 @@
         </div>
         <div class="partner-logo-panel">
           <div class="partner-logo-scroll" role="region" aria-label="Partner and client logos" tabindex="0">
-            <img src="../assets/partner-logos.png" alt="Logos of El-Wahab Group partners and clients" width="988" height="258" loading="lazy">
+            <img src="../assets/opt/partner-logos.webp" alt="Logos of El-Wahab Group partners and clients" width="988" height="258" loading="lazy">
           </div>
           <p class="partner-logo-hint">SWIPE TO EXPLORE PARTNER LOGOS</p>
         </div>
@@ -179,7 +177,7 @@
   <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </a>
-  <script src="../script.js"></script>
+  <script src="../script.js" defer></script>
 </body>
 
 </html>

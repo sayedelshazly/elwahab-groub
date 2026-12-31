@@ -69,7 +69,7 @@
       companyDescription: selectedCatalog.companyDescription
     } : {})
   };
-  const image = `assets/vehicle-${detailVehicle.id}.jpg`;
+  const image = `assets/opt/g-${detailVehicle.id}.webp`;
   const mainImage = document.getElementById('vehicle-main-image');
   const thumbHolder = document.getElementById('vehicle-thumbnails');
   const imageIndex = document.getElementById('vehicle-image-index');
@@ -177,7 +177,7 @@
     link.href = `vehicle.html?id=${item.id}${selectedCatalog ? `&factory=${params.get('factory')}` : ''}`;
     link.setAttribute('aria-label', `Explore ${item.title}`);
     const thumb = document.createElement('img');
-    thumb.src = `assets/vehicle-${item.id}.jpg`;
+    thumb.src = `assets/opt/g-${item.id}.webp`;
     thumb.alt = '';
     thumb.loading = 'lazy';
     const label = document.createElement('span');

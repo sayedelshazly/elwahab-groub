@@ -680,7 +680,9 @@ html {
         background: var(--yellow)
     }
 
-    .nav-cta {
+    .main-nav .nav-cta {
+        width: auto;
+        align-self: flex-start;
         display: inline-flex;
         align-items: center;
         gap: 10px;
